@@ -39,11 +39,11 @@ function Countdown({ date, size = 'md' }) {
 
   const cellClass =
     size === 'lg'
-      ? 'min-w-12 rounded-xl px-2 py-2 text-2xl sm:min-w-20 sm:rounded-2xl sm:px-3 sm:py-3 sm:text-4xl'
-      : 'min-w-11 rounded-lg px-2 py-2 text-xl sm:min-w-16 sm:rounded-xl sm:px-2.5 sm:text-3xl'
+      ? 'min-w-0 rounded-xl px-1.5 py-2 text-xl sm:min-w-20 sm:rounded-2xl sm:px-3 sm:py-3 sm:text-4xl'
+      : 'min-w-0 rounded-lg px-1.5 py-2 text-lg sm:min-w-16 sm:rounded-xl sm:px-2.5 sm:text-3xl'
 
   return (
-    <div className="flex gap-2 sm:gap-3">
+    <div className="grid w-full grid-cols-4 gap-1.5 sm:inline-grid sm:w-auto sm:gap-3">
       {labels.map(([key, forms]) => (
         <div
           key={key}
@@ -52,7 +52,7 @@ function Countdown({ date, size = 'md' }) {
           <span className="font-display font-semibold tabular-nums">
             {pad(parts[key])}
           </span>
-          <span className="mt-0.5 text-[10px] font-medium tracking-wide text-cream/60 uppercase">
+          <span className="mt-0.5 text-[9px] font-medium tracking-wide text-cream/60 uppercase sm:text-[10px]">
             {plural(parts[key], forms)}
           </span>
         </div>

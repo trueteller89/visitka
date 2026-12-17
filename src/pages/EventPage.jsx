@@ -7,13 +7,13 @@ import { formatDate, formatTime, getEvent, group } from '../data/events'
 
 function NotFound() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
-      <p className="font-display text-5xl font-semibold text-accent">404</p>
-      <h1 className="mt-4 font-display text-2xl font-semibold">Такої події немає в архіві</h1>
+    <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-8 sm:py-24">
+      <p className="font-display text-4xl font-semibold text-accent sm:text-5xl">404</p>
+      <h1 className="mt-4 font-display text-xl font-semibold text-balance sm:text-2xl">Такої події немає в архіві</h1>
       <p className="mt-3 text-muted">Можливо, посилання застаріле.</p>
       <Link
         to="/"
-        className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-accent"
+        className="mt-7 inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-accent sm:mt-8"
       >
         На головну
       </Link>
@@ -33,7 +33,7 @@ function EventPage() {
 
   return (
     <article>
-      <div className="mx-auto w-full max-w-6xl px-5 pt-8 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-6 sm:px-8 sm:pt-8">
         <Link
           to="/"
           className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-ink"
@@ -43,10 +43,10 @@ function EventPage() {
         </Link>
       </div>
 
-      <header className="mx-auto grid w-full max-w-6xl gap-8 px-5 pt-6 pb-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <header className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-5 pb-8 sm:gap-8 sm:px-8 sm:pt-6 sm:pb-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <div>
           <span
-            className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide uppercase ${
+            className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide uppercase sm:px-3.5 sm:text-xs ${
               isUpcoming ? 'bg-accent text-white' : 'bg-ink/5 text-muted'
             }`}
           >
@@ -54,19 +54,19 @@ function EventPage() {
             {new Date(event.date).getFullYear()}
           </span>
 
-          <h1 className="mt-5 font-display text-4xl leading-tight font-semibold text-balance sm:text-5xl">
+          <h1 className="mt-4 font-display text-2xl leading-tight font-semibold text-balance sm:mt-5 sm:text-4xl lg:text-5xl">
             {event.title}
           </h1>
 
-          <p className="mt-4 text-sm font-medium text-muted">
+          <p className="mt-3.5 text-sm font-medium text-muted sm:mt-4">
             {formatDate(event.date, { weekday: 'long' })} · {formatTime(event.date)} · {event.place}
           </p>
 
-          <p className="mt-6 text-lg leading-relaxed text-muted">{event.description}</p>
+          <p className="mt-5 text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">{event.description}</p>
 
           {isUpcoming ? (
-            <div className="mt-8">
-              <p className="text-xs font-semibold tracking-widest text-muted uppercase">
+            <div className="mt-7 sm:mt-8">
+              <p className="text-[11px] font-semibold tracking-widest text-muted uppercase sm:text-xs">
                 До зустрічі залишилось
               </p>
               <div className="mt-3">
@@ -76,13 +76,13 @@ function EventPage() {
                 href={group.contacts[0].href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-accent"
+                className="mt-6 block rounded-full bg-ink px-6 py-3 text-center text-sm font-semibold text-cream transition-colors hover:bg-accent sm:inline-block sm:w-auto"
               >
                 Записатись у чаті
               </a>
             </div>
           ) : (
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent">
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-2 text-[13px] font-semibold text-accent sm:mt-6 sm:px-4 sm:text-sm">
               {photos.length} фото в альбомі — натисніть, щоб збільшити
             </p>
           )}
@@ -91,7 +91,7 @@ function EventPage() {
         <button
           type="button"
           onClick={() => setLightboxIndex(0)}
-          className="group relative cursor-zoom-in overflow-hidden rounded-3xl border border-line bg-paper shadow-sm"
+          className="group relative w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-paper shadow-sm sm:rounded-3xl"
           aria-label="Відкрити фото на весь екран"
         >
           <img
@@ -99,36 +99,42 @@ function EventPage() {
             alt={event.title}
             className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <span className="absolute right-4 bottom-4 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-cream backdrop-blur">
+          <span className="absolute right-3 bottom-3 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-semibold text-cream backdrop-blur sm:right-4 sm:bottom-4 sm:px-3 sm:py-1.5 sm:text-xs">
             Збільшити
           </span>
         </button>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 sm:px-8 lg:grid-cols-[1.6fr_0.9fr] lg:pb-24">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 pb-14 sm:gap-10 sm:px-8 sm:pb-16 lg:grid-cols-[1.6fr_0.9fr] lg:pb-24">
         <section>
-          <h2 className="font-display text-xl font-semibold">Фотоальбом</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <h2 className="font-display text-lg font-semibold sm:text-xl">Фотоальбом</h2>
+          <div
+            className={`mt-4 grid gap-2 sm:gap-3 ${
+              photos.length === 1 ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3'
+            }`}
+          >
             {photos.map((photo, index) => (
               <button
                 key={photo.src + index}
                 type="button"
                 onClick={() => setLightboxIndex(index)}
-                className="group cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-paper"
+                className="group cursor-zoom-in overflow-hidden rounded-xl border border-line bg-paper sm:rounded-2xl"
               >
                 <img
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
-                  className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                    photos.length === 1 ? 'aspect-[4/3]' : 'aspect-square'
+                  }`}
                 />
               </button>
             ))}
           </div>
         </section>
 
-        <aside className="h-fit rounded-3xl border border-line bg-paper p-6">
-          <h2 className="font-display text-xl font-semibold">
+        <aside className="h-fit rounded-2xl border border-line bg-paper p-5 sm:rounded-3xl sm:p-6">
+          <h2 className="font-display text-lg font-semibold sm:text-xl">
             {isUpcoming ? 'Деталі зустрічі' : 'Як це було'}
           </h2>
           <ul className="mt-4 space-y-3 text-sm">

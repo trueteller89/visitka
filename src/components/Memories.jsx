@@ -18,26 +18,26 @@ function Memories() {
   )
 
   return (
-    <section id="memories" className="scroll-mt-24 border-y border-line/70 bg-paper/60 px-5 py-16 sm:px-8 lg:py-24">
+    <section id="memories" className="scroll-mt-28 border-y border-line/70 bg-paper/60 px-4 py-14 sm:scroll-mt-24 sm:px-8 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 sm:gap-6">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
               архів
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-2xl leading-tight font-semibold text-balance sm:mt-3 sm:text-3xl lg:text-4xl">
               Спогади, які ви б хотіли забути, але ваші одногрупники не дозволять цього
             </h2>
-            <p className="mt-3 max-w-2xl text-muted">
+            <p className="mt-3 max-w-2xl text-sm text-muted sm:text-base">
               Кожна картка — окрема історія з фото. Натисніть, щоб пригадати ці ригатєкі
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
             <button
               type="button"
               onClick={() => setYear('all')}
-              className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 year === 'all'
                   ? 'bg-ink text-cream'
                   : 'border border-line bg-paper text-muted hover:border-ink/30 hover:text-ink'
@@ -50,7 +50,7 @@ function Memories() {
                 key={item}
                 type="button"
                 onClick={() => setYear(item)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   year === item
                     ? 'bg-ink text-cream'
                     : 'border border-line bg-paper text-muted hover:border-ink/30 hover:text-ink'
@@ -62,7 +62,7 @@ function Memories() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {visible.map((event, index) => (
             <motion.article
               key={event.id}
